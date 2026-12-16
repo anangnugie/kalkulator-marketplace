@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>Kalkulator Marketplace — Shopee & TikTok Shop</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d30;--panel2:#18263c;--line:#2a3a54;--text:#edf3ff;--muted:#9aabc4;--blue:#55a7ff;--green:#36d399;--yellow:#f5c451;--red:#fb7185}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(140deg,#0b1220,#101b2e 60%,#111827);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+.wrap{max-width:1180px;margin:auto;padding:22px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:20px}.brand{display:flex;gap:12px;align-items:center}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#3b82f6,#14b8a6);display:grid;place-items:center;font-weight:900;font-size:19px}.brand h1{font-size:20px;margin:0}.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}.pill{border:1px solid var(--line);border-radius:99px;padding:7px 12px;color:var(--muted);font-size:12px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.tab{border:1px solid var(--line);background:#152238;color:var(--muted);padding:10px 18px;border-radius:12px;font-weight:700;cursor:pointer}.tab.active{background:#1d4d83;color:white;border-color:#397fc4}
+.grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:16px}.card{background:rgba(18,29,48,.96);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 12px 35px #0002}.card h2{font-size:16px;margin:0 0 4px}.sub{color:var(--muted);font-size:12px;margin:0 0 16px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field label{display:block;color:#b7c5da;font-size:12px;margin-bottom:6px}.field input,.field select{width:100%;border:1px solid #354963;background:#0d1728;color:white;border-radius:10px;padding:11px 12px;font:inherit;outline:none}.field input:focus,.field select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #55a7ff20}.section{border-top:1px solid var(--line);margin-top:16px;padding-top:15px}.section h3{font-size:11px;letter-spacing:.09em;color:#7ebdff;margin:0 0 11px;text-transform:uppercase}.hint{font-size:11px;color:var(--muted);margin-top:6px}.resultHero{background:linear-gradient(120deg,#075985,#155e75);border:1px solid #2b91b6;border-radius:14px;padding:16px;margin:14px 0}.resultHero span{font-size:11px;color:#c7f0ff}.resultHero strong{display:block;font-size:29px;margin-top:4px}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px}.metric{background:#0d1829;border:1px solid var(--line);padding:12px;border-radius:12px;min-width:0}.metric span{display:block;color:var(--muted);font-size:11px}.metric b{display:block;font-size:18px;margin-top:4px;overflow-wrap:anywhere}.good{color:var(--green)}.warn{color:var(--yellow)}.bad{color:var(--red)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.btn{border:0;border-radius:10px;padding:10px 14px;background:#2563eb;color:white;font-weight:700;cursor:pointer}.btn.secondary{background:#26364e;color:#e5efff;border:1px solid #40516b}.btn.green{background:#087f5b}.btn.danger{background:#7f1d1d}.notice{border:1px solid #6e5826;background:#382d16;color:#f8dda0;padding:11px 13px;border-radius:12px;font-size:12px;margin:14px 0}.tablewrap{overflow:auto;margin-top:12px}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-weight:600}.empty{padding:22px;text-align:center;color:var(--muted);font-size:13px}.hidden{display:none!important}.small{font-size:11px;color:var(--muted)}.settings{display:grid;grid-template-columns:1fr 1fr;gap:10px}.footer{text-align:center;color:#71839e;font-size:11px;padding:24px 0}
+@media(max-width:780px){.wrap{padding:14px}.grid{grid-template-columns:1fr}.top{align-items:flex-start}.pill{display:none}.card{padding:15px}.brand h1{font-size:17px}}
+@media(max-width:420px){.fields,.settings{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}.resultHero strong{font-size:25px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand"><div class="logo">M</div><div><h1>Kalkulator Marketplace</h1><p>Simulasi keuntungan • harga jual • iklan & ROAS</p></div></div><div class="pill">Data tersimpan di perangkat ini</div></header>
+<div class="tabs">
+<button class="tab active" data-tab="calc">Kalkulator</button><button class="tab" data-tab="products">Produk tersimpan</button><button class="tab" data-tab="history">Riwayat simulasi</button><button class="tab" data-tab="settings">Pengaturan biaya</button>
+</div>
+<section id="calc">
+<div class="tabs" style="margin-top:0"><button class="tab active" id="shoppee">Shopee</button><button class="tab" id="tiktok">TikTok Shop</button></div>
+<div class="grid">
+<div class="card">
+<h2>Input perhitungan</h2><p class="sub">Ubah semua angka sesuai biaya aktual di akun toko Anda.</p>
+<div class="fields">
+<div class="field"><label>Nama produk (opsional)</label><input id="name" placeholder="Contoh: Paket 3 Celana"></div>
+<div class="field"><label>HPP produk (Rp)</label><input id="hpp" type="number" min="0" value="35500"></div>
+<div class="field"><label>Harga jual sebelum diskon penjual (Rp)</label><input id="price" type="number" min="0" value="76900"></div>
+<div class="field"><label>Diskon penjual (%)</label><input id="sellerDiscount" type="number" min="0" max="99" step="0.1" value="0"></div>
+<div class="field"><label>Harga jual setelah diskon / harga coret (Rp)</label><input id="effectivePrice" type="text" value="Rp76.900" readonly></div>
+<div class="field"><label>Target ROAS</label><input id="targetRoas" type="number" min="0.1" step="0.1" value="10"></div>
+</div>
+<div class="section"><h3>Potongan marketplace</h3><div class="fields">
+<div class="field"><label>Biaya platform / admin (%)</label><input id="platform" type="number" min="0" step=".01"></div>
+<div class="field"><label>Komisi dinamis / layanan (%)</label><input id="dynamic" type="number" min="0" step=".01"></div>
+<div class="field"><label>Program promo / Xtra (%)</label><input id="promo" type="number" min="0" step=".01"></div>
+<div class="field"><label>Komisi affiliate (%)</label><input id="affiliate" type="number" min="0" step=".01"></div>
+<div class="field"><label>PPN biaya (%)</label><input id="tax" type="number" min="0" step=".01"></div>
+<div class="field"><label>Biaya tetap per pesanan (Rp)</label><input id="fixed" type="number" min="0" step="1"></div>
+<div class="field"><label>Biaya logistik ditanggung penjual (Rp)</label><input id="shipping" type="number" min="0" step="1"></div>
+<div class="field"><label>Biaya lain per pesanan (Rp)</label><input id="other" type="number" min="0" step="1" value="0"></div>
+</div><p class="hint">Persentase dihitung dari harga jual. PPN biaya dihitung atas total biaya persentase marketplace.</p></div>
+<div class="section"><h3>Simulasi iklan</h3><div class="fields">
+<div class="field"><label>Biaya iklan per pesanan / CPA (Rp)</label><input id="cpa" type="number" min="0" value="0"></div>
+<div class="field"><label>Budget iklan (Rp) — opsional</label><input id="budget" type="number" min="0" value="100000"></div>
+</div></div>
+<div class="actions"><button class="btn" id="saveProduct">Simpan produk</button><button class="btn secondary" id="saveHistory">Simpan simulasi</button><button class="btn secondary" id="reset">Reset</button></div>
+</div>
+<div class="card">
+<h2>Hasil kalkulasi</h2><p class="sub">Estimasi berdasarkan angka yang Anda masukkan.</p>
+<div class="resultHero"><span>LABA BERSIH SETELAH IKLAN / PESANAN</span><strong id="net">Rp0</strong><div class="small" id="netLabel">Setelah HPP, potongan, logistik dan iklan.</div></div>
+<div class="metrics">
+<div class="metric"><span>Pendapatan setelah potongan marketplace</span><b id="revenue">Rp0</b></div>
+<div class="metric"><span>Laba sebelum iklan</span><b id="gross">Rp0</b></div>
+<div class="metric"><span>ROAS impas (break-even)</span><b id="breakeven">—</b></div>
+<div class="metric"><span>Target ROAS iklan</span><b id="roasTarget">10x</b></div>
+<div class="metric"><span>Maksimal biaya iklan agar tidak rugi</span><b id="maxAd">Rp0</b></div>
+<div class="metric"><span>CPA sesuai target ROAS</span><b id="targetCpa">Rp0</b></div>
+<div class="metric"><span>ROAS dari CPA</span><b id="actualRoas">—</b></div>
+<div class="metric"><span>Margin bersih setelah iklan</span><b id="margin">0%</b></div>
+<div class="metric"><span>Estimasi pesanan dari budget</span><b id="orders">—</b></div>
+<div class="metric"><span>Estimasi omzet dari budget</span><b id="adSales">—</b></div>
+</div>
+<div class="section"><h3>Rekomendasi harga jual</h3><div class="metrics">
+<div class="metric"><span>Harga minimal (impas sebelum iklan)</span><b id="minPrice">—</b></div>
+<div class="metric"><span>Harga untuk target laba</span><b id="goalPrice">—</b></div>
+</div><p class="hint">Target laba harga rekomendasi = 20% dari HPP sebagai simulasi awal. Periksa kembali sesuai strategi toko.</p></div>
+<div class="notice">Catatan: tarif marketplace dapat berbeda menurut kategori, program, status toko, subsidi, dan kebijakan terbaru. Angka biaya awal hanya contoh dan harus Anda sesuaikan dari rincian biaya Seller Centre.</div>
+</div>
+</div>
+
+<div class="card" style="margin-top:16px">
+  <h2>Simulasi paket produk 2–5 PCS</h2>
+  <p class="sub">HPP dihitung dari HPP satuan × jumlah produk. Masukkan harga jual paket untuk membandingkan laba setiap paket.</p>
+  <div class="fields">
+    <div class="field"><label>Diskon paket otomatis (%) — opsional</label><input id="packDiscount" type="number" min="0" max="99" step=".5" value="0"></div>
+    <div class="field"><label>Dasar harga satuan (otomatis)</label><input id="packUnitPrice" type="text" value="Mengikuti harga jual di atas" disabled></div>
+  </div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Paket</th><th>HPP total</th><th>Harga jual paket (Rp)</th><th>Laba sebelum iklan</th><th>Laba setelah iklan</th><th>ROAS impas</th></tr></thead>
+      <tbody id="packageRows"></tbody>
+    </table>
+  </div>
+  <p class="hint">Harga awal paket dihitung dari harga jual satuan × jumlah PCS, dikurangi diskon paket. Anda dapat mengubah harga tiap paket secara manual. Biaya tetap, logistik, dan CPA dihitung per pesanan.</p>
+</div>
+</section>
+<section id="products" class="hidden card"><h2>Produk tersimpan</h2><p class="sub">Pilih produk untuk memuat kembali angka simulasi.</p><div id="productList"></div></section>
+<section id="history" class="hidden card"><h2>Riwayat simulasi</h2><p class="sub">Catatan hasil simulasi yang pernah disimpan di browser ini.</p><div id="historyList"></div></section>
+<section id="settings" class="hidden card"><h2>Pengaturan biaya default</h2><p class="sub">Atur asumsi biaya awal untuk masing-masing marketplace. Perubahan diterapkan saat memilih marketplace.</p>
+<div class="grid">
+<div><h3>Shopee</h3><div class="settings" id="shopeeSettings"></div></div>
+<div><h3>TikTok Shop</h3><div class="settings" id="tiktokSettings"></div></div>
+</div><div class="actions"><button class="btn" id="saveSettings">Simpan pengaturan</button></div><p class="hint">Pengaturan ini adalah asumsi pribadi Anda, bukan tarif resmi marketplace.</p></section>
+<div class="footer">Kalkulator Marketplace • Versi 1.0 • Penyimpanan lokal browser (localStorage)</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const ids=['name','hpp','price','sellerDiscount','targetRoas','platform','dynamic','promo','affiliate','tax','fixed','shipping','other','cpa','budget'];
+const defaults={shopee:{platform:9.25,dynamic:8,promo:0,affiliate:0,tax:.5,fixed:1250,shipping:2000},tiktok:{platform:9.25,dynamic:0,promo:4.5,affiliate:10,tax:.5,fixed:0,shipping:2000}};
+let shop='shopee';
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+let settings=load('market_settings',defaults);
+function money(n){return 'Rp'+Math.round(Number.isFinite(n)?n:0).toLocaleString('id-ID')}
+function val(id){return Math.max(0,Number($(id).value)||0)}
+function getData(){let o={};ids.forEach(k=>o[k]=['name'].includes(k)?$(k).value:val(k));o.shop=shop;return o}
+function setData(o){ids.forEach(k=>{if(o[k]!==undefined)$(k).value=o[k]});if(o.shop){shop=o.shop;setShopButtons();}}
+function applyDefaults(){Object.entries(settings[shop]).forEach(([k,v])=>$(k).value=v);calc()}
+function setShopButtons(){$('shoppee').classList.toggle('active',shop==='shopee');$('tiktok').classList.toggle('active',shop==='tiktok')}
+let netValue=()=>0;
+
+const packPrices={};
+function renderPackages(){
+ const d=getData(),discount=Math.min(99,val('packDiscount'))/100;
+ $('packUnitPrice').value=money(d.price*(1-Math.min(99,d.sellerDiscount||0)/100))+' per PCS (setelah diskon)';
+ const pct=(d.platform+d.dynamic+d.promo+d.affiliate)/100;
+ let rows='';
+ [2,3,4,5].forEach(q=>{
+   const id='packPrice'+q;
+   if(packPrices[q]===undefined || packPrices[q]===null){
+     const saved=load('market_pack_prices_'+shop,{});
+     packPrices[q]=saved[q]!==undefined?saved[q]:Math.round(d.price*(1-Math.min(99,d.sellerDiscount||0)/100)*q*(1-discount));
+   }
+   const price=Math.max(0,Number(packPrices[q])||0),hpp=d.hpp*q;
+   const percentFees=price*pct, tax=percentFees*d.tax/100;
+   const fees=percentFees+tax+d.fixed+d.shipping+d.other;
+   const before=price-fees-hpp,after=before-d.cpa,be=before>0?price/before:0;
+   rows+=`<tr><td><b>${q} PCS</b></td><td>${money(hpp)}</td><td><input aria-label="Harga paket ${q} PCS" data-pack="${q}" type="number" min="0" value="${price}" style="width:130px;border:1px solid #354963;background:#0d1728;color:white;border-radius:8px;padding:8px"></td><td class="${before>=0?'good':'bad'}">${money(before)}</td><td class="${after>=0?'good':'bad'}">${money(after)}</td><td>${be?be.toFixed(2)+'x':'—'}</td></tr>`;
+ });
+ $('packageRows').innerHTML=rows;
+ document.querySelectorAll('[data-pack]').forEach(input=>input.addEventListener('input',()=>{
+   const q=input.dataset.pack;packPrices[q]=Math.max(0,Number(input.value)||0);
+   const saved=load('market_pack_prices_'+shop,{});saved[q]=packPrices[q];
+   localStorage.setItem('market_pack_prices_'+shop,JSON.stringify(saved));
+   renderPackages();
+ }));
+}
+$('packDiscount').addEventListener('input',()=>{[2,3,4,5].forEach(q=>{packPrices[q]=undefined});renderPackages()});
+
+function calc(){
+ const d=getData(),p=d.price*(1-Math.min(99,d.sellerDiscount||0)/100),h=d.hpp,percent=(d.platform+d.dynamic+d.promo+d.affiliate)/100;
+ $('effectivePrice').value=money(p); const feePct=p*percent, tax=feePct*d.tax/100, fees=feePct+tax+d.fixed+d.shipping+d.other;
+ const after=p-fees, gross=after-h, net=gross-d.cpa, adMax=Math.max(0,gross), actual=d.cpa>0?p/d.cpa:0; netValue=()=>net; renderPackages();
+ const be=gross>0?p/gross:0, maxCpa=Math.max(0,gross), orders=d.cpa>0&&d.budget>0?Math.floor(d.budget/d.cpa):0;
+ $('net').textContent=money(net);$('net').className=net>=0?'good':'bad';$('netLabel').textContent=net>=0?'Estimasi laba bersih per pesanan.':'Rugi per pesanan pada biaya iklan yang dimasukkan.';
+ $('revenue').textContent=money(after);$('gross').textContent=money(gross);$('breakeven').textContent=gross>0?be.toFixed(2)+'x':'Tidak impas';
+ $('roasTarget').textContent=d.targetRoas.toFixed(2)+'x';$('maxAd').textContent=money(adMax);$('targetCpa').textContent=d.targetRoas>0?money(p/d.targetRoas):'—';$('actualRoas').textContent=actual?actual.toFixed(2)+'x':'Belum diisi';
+ $('margin').textContent=p?(net/p*100).toFixed(1)+'%':'0%';$('orders').textContent=orders?orders+' pesanan':'Isi CPA';$('adSales').textContent=orders?money(orders*p):'—';
+ const min=p>0&&h>0?Math.ceil((h+d.fixed+d.shipping+d.other)/(1-percent*(1+d.tax/100))):0;
+ const goal=h*1.2;const goalPrice=Math.ceil((goal+d.fixed+d.shipping+d.other)/(1-percent*(1+d.tax/100)));
+ $('minPrice').textContent=min?money(min):'—';$('goalPrice').textContent=goalPrice?money(goalPrice):'—';
+}
+ids.forEach(k=>$(k).addEventListener('input',calc));
+$('shoppee').onclick=()=>{shop='shopee';setShopButtons();applyDefaults()};
+$('tiktok').onclick=()=>{shop='tiktok';setShopButtons();applyDefaults()};
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));['calc','products','history','settings'].forEach(x=>$(x).classList.toggle('hidden',x!==b.dataset.tab));if(b.dataset.tab==='products')renderProducts();if(b.dataset.tab==='history')renderHistory();});
+$('saveProduct').onclick=()=>{let d=getData();if(!d.name.trim())d.name='Produk tanpa nama';let a=load('market_products',[]);let i=a.findIndex(x=>x.name===d.name&&x.shop===shop);if(i>=0)a[i]=d;else a.unshift(d);localStorage.setItem('market_products',JSON.stringify(a));alert('Produk berhasil disimpan di browser ini.')};
+$('saveHistory').onclick=()=>{let d=getData();d.savedAt=new Date().toLocaleString('id-ID');d.net=netValue();let a=load('market_history',[]);a.unshift(d);localStorage.setItem('market_history',JSON.stringify(a.slice(0,100)));alert('Simulasi berhasil disimpan.')};
+$('reset').onclick=()=>{if(confirm('Reset input ke nilai awal?')){ $('name').value='';$('hpp').value=0;$('price').value=0;$('sellerDiscount').value=0;$('targetRoas').value=10;$('cpa').value=0;$('budget').value=0;applyDefaults()}};
+function table(rows,headers,buttons){if(!rows.length)return '<div class="empty">Belum ada data tersimpan.</div>';return '<div class="tablewrap"><table><thead><tr>'+headers.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map((r,i)=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+(buttons?'<td>'+buttons(i)+'</td>':'')+'</tr>').join('')+'</tbody></table></div>'}
+function renderProducts(){let a=load('market_products',[]);$('productList').innerHTML=table(a.map(x=>[x.name,x.shop==='shopee'?'Shopee':'TikTok Shop',money(x.hpp),money(x.price)]),['Nama','Marketplace','HPP','Harga jual'],i=>`<button class="btn secondary" onclick="useProduct(${i})">Muat</button> <button class="btn danger" onclick="deleteProduct(${i})">Hapus</button>`)}
+window.useProduct=i=>{let a=load('market_products',[]);setData(a[i]);document.querySelector('[data-tab="calc"]').click();calc()};
+window.deleteProduct=i=>{let a=load('market_products',[]);a.splice(i,1);localStorage.setItem('market_products',JSON.stringify(a));renderProducts()};
+function renderHistory(){let a=load('market_history',[]);$('historyList').innerHTML=table(a.map(x=>[x.savedAt,x.name||'—',x.shop==='shopee'?'Shopee':'TikTok Shop',money(x.price),money(x.net)]),['Waktu','Produk','Marketplace','Harga jual','Laba bersih'])}
+function buildSettings(){for(let s of ['shopee','tiktok']){$(''+s+'Settings').innerHTML='';for(let [k,v] of Object.entries(settings[s])){let div=document.createElement('div');div.className='field';div.innerHTML=`<label>${({platform:'Platform / admin (%)',dynamic:'Komisi dinamis (%)',promo:'Program promo (%)',affiliate:'Affiliate (%)',tax:'PPN biaya (%)',fixed:'Biaya tetap (Rp)',shipping:'Logistik penjual (Rp)'})[k]}</label><input type="number" min="0" step=".01" data-setting="${s}.${k}" value="${v}">`;$(''+s+'Settings').append(div)}}}
+$('saveSettings').onclick=()=>{document.querySelectorAll('[data-setting]').forEach(x=>{let [s,k]=x.dataset.setting.split('.');settings[s][k]=Math.max(0,Number(x.value)||0)});localStorage.setItem('market_settings',JSON.stringify(settings));applyDefaults();alert('Pengaturan biaya tersimpan.')};
+buildSettings();applyDefaults();
+</script>
+</body></html>
